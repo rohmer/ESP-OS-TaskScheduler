@@ -1,0 +1,537 @@
+{
+  "version": 1,
+  "source_project": "ESP-OS",
+  "source_root": "ESPOS",
+  "library": {
+    "id": "task_scheduler",
+    "display_name": "TaskScheduler",
+    "repo": "ESP-OS-TaskScheduler",
+    "path": "ESPOS/components/task_scheduler",
+    "sdk_component_name": "task_scheduler",
+    "dependency_ids": [],
+    "extras": [],
+    "license": {
+      "spdx": "NOASSERTION",
+      "notice_files": [],
+      "third_party": []
+    },
+    "integration_notes": [
+      "TaskScheduler manages native FreeRTOS tasks; its complete public usage guide already lives in the component README. ESPOS keyboard/benchmark startup tests remain parent integration."
+    ]
+  },
+  "mappings": [
+    {
+      "source": "ESPOS/components/task_scheduler",
+      "destination": ".",
+      "kind": "directory"
+    }
+  ],
+  "peers": [
+    {
+      "id": "amqp",
+      "repo": "ESP-OS-AMQP",
+      "path": "ESPOS/components/amqp",
+      "sdk_component_name": "amqp",
+      "dependency_ids": [
+        "grasp"
+      ],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-AMQP.git",
+      "commit": "c8f905f04155cea5e6aff0b0d2fe8318d8209ab0"
+    },
+    {
+      "id": "app_state",
+      "repo": "ESP-OS-AppState",
+      "path": "ESPOS/components/app_state",
+      "sdk_component_name": "app_state",
+      "dependency_ids": [
+        "grasp"
+      ],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-AppState.git",
+      "commit": "65c944ab649bf2ac4d926ea636786efa70aeb168"
+    },
+    {
+      "id": "aspect",
+      "repo": "ESP-OS-Aspect",
+      "path": "ESPOS/components/aspect",
+      "sdk_component_name": "aspect",
+      "dependency_ids": [
+        "grasp"
+      ],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-Aspect.git",
+      "commit": "3ad41d9dbf7cf6f84ca61b277034091e2304c44f"
+    },
+    {
+      "id": "coap",
+      "repo": "ESP-OS-CoAP",
+      "path": "ESPOS/components/coap",
+      "sdk_component_name": "coap",
+      "dependency_ids": [
+        "grasp"
+      ],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-CoAP.git",
+      "commit": "6a9877540a5d1df3c80e974660fc26a8452e8604"
+    },
+    {
+      "id": "cron_scheduler",
+      "repo": "ESP-OS-CronScheduler",
+      "path": "ESPOS/components/cron_scheduler",
+      "sdk_component_name": "cron_scheduler",
+      "dependency_ids": [],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-CronScheduler.git",
+      "commit": "d07f29f600a539f7b0a1ba9b4427eb4aa75da154"
+    },
+    {
+      "id": "ddns",
+      "repo": "ESP-OS-DDNS",
+      "path": "ESPOS/components/ddns",
+      "sdk_component_name": "ddns",
+      "dependency_ids": [],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-DDNS.git",
+      "commit": "82c4a4f4bf571d00cd31c7f949dfdf1e0a1d83ff"
+    },
+    {
+      "id": "dds",
+      "repo": "ESP-OS-DDS",
+      "path": "ESPOS/components/dds",
+      "sdk_component_name": "dds",
+      "dependency_ids": [
+        "grasp"
+      ],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-DDS.git",
+      "commit": "9094a38e7c046d5c781c6e4549ffd1d8934b4aab"
+    },
+    {
+      "id": "diagnostics",
+      "repo": "ESP-OS-Diagnostics",
+      "path": "ESPOS/components/diagnostics",
+      "sdk_component_name": "diagnostics",
+      "dependency_ids": [],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-Diagnostics.git",
+      "commit": "4c99f3080f7b5bc46707cca3c52ea399195b555d"
+    },
+    {
+      "id": "esphome_api",
+      "repo": "ESP-OS-ESPHomeAPI",
+      "path": "ESPOS/components/esphome_api",
+      "sdk_component_name": "esphome_api",
+      "dependency_ids": [
+        "grasp"
+      ],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-ESPHomeAPI.git",
+      "commit": "7a2b1d9fbd0885cc7c1c883def3a8dbe26eb0f1c"
+    },
+    {
+      "id": "espos_trace",
+      "repo": "ESP-OS-Trace",
+      "path": "ESPOS/components/espos_trace",
+      "sdk_component_name": "espos_trace",
+      "dependency_ids": [],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-Trace.git",
+      "commit": "1bf903ef338c8166949c294ebe64ddc071891d45"
+    },
+    {
+      "id": "fat_filesystem",
+      "repo": "ESP-OS-FatFS",
+      "path": "ESPOS/components/fat_filesystem",
+      "sdk_component_name": "fat_filesystem",
+      "dependency_ids": [],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-FatFS.git",
+      "commit": "4e764468642bc1a4781bd565590115f1e4ada578"
+    },
+    {
+      "id": "grasp",
+      "repo": "ESP-OS-Grasp",
+      "path": "ESPOS/components/grasp",
+      "sdk_component_name": "grasp",
+      "dependency_ids": [],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-Grasp.git",
+      "commit": "c044425b79d7a3e012582cbd43d0f458ba1553f0"
+    },
+    {
+      "id": "http_service",
+      "repo": "ESP-OS-HTTP",
+      "path": "ESPOS/components/http_service",
+      "sdk_component_name": "http_service",
+      "dependency_ids": [
+        "grasp"
+      ],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-HTTP.git",
+      "commit": "8b8ff38f9a98ff074032fd989f7a14cb8907af9d"
+    },
+    {
+      "id": "lovyangfx",
+      "repo": "ESP-OS-LovyanGFX",
+      "path": "ESPOS/components/lovyangfx",
+      "sdk_component_name": "lovyangfx",
+      "dependency_ids": [],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-LovyanGFX.git",
+      "commit": "9512d9ae9fa73a955d6e377a9e64bb10fb3b26df"
+    },
+    {
+      "id": "lwm2m",
+      "repo": "ESP-OS-LwM2M",
+      "path": "ESPOS/components/lwm2m",
+      "sdk_component_name": "lwm2m",
+      "dependency_ids": [
+        "grasp"
+      ],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-LwM2M.git",
+      "commit": "ed5d297392328c4802ef3d63e639e6506c4fcf5f"
+    },
+    {
+      "id": "mdns_service",
+      "repo": "ESP-OS-mDNS",
+      "path": "ESPOS/components/mdns_service",
+      "sdk_component_name": "mdns_service",
+      "dependency_ids": [
+        "grasp"
+      ],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-mDNS.git",
+      "commit": "aebcfce552ef7ee6cd1c1f011546ebebd9519d05"
+    },
+    {
+      "id": "mqtt",
+      "repo": "ESP-OS-MQTT",
+      "path": "ESPOS/components/mqtt",
+      "sdk_component_name": "mqtt",
+      "dependency_ids": [
+        "grasp"
+      ],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-MQTT.git",
+      "commit": "9eb2ffc77b664720f5b5de818f69100231d3f6ae"
+    },
+    {
+      "id": "mqtt_agent",
+      "repo": "ESP-OS-MQTTAgent",
+      "path": "ESPOS/components/mqtt_agent",
+      "sdk_component_name": "mqtt_agent",
+      "dependency_ids": [
+        "mqtt",
+        "grasp",
+        "task_scheduler"
+      ],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-MQTTAgent.git",
+      "commit": ""
+    },
+    {
+      "id": "mqtt_outbox",
+      "repo": "ESP-OS-MQTTOutbox",
+      "path": "ESPOS/components/mqtt_outbox",
+      "sdk_component_name": "mqtt_outbox",
+      "dependency_ids": [
+        "mqtt_agent",
+        "grasp"
+      ],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-MQTTOutbox.git",
+      "commit": ""
+    },
+    {
+      "id": "ota_manager",
+      "repo": "ESP-OS-OTA",
+      "path": "ESPOS/components/ota_manager",
+      "sdk_component_name": "ota_manager",
+      "dependency_ids": [],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-OTA.git",
+      "commit": ""
+    },
+    {
+      "id": "p4_framebuffer",
+      "repo": "ESP-OS-P4Framebuffer",
+      "path": "ESPOS/components/p4_framebuffer",
+      "sdk_component_name": "p4_framebuffer",
+      "dependency_ids": [],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-P4Framebuffer.git",
+      "commit": ""
+    },
+    {
+      "id": "runtime_settings",
+      "repo": "ESP-OS-RuntimeSettings",
+      "path": "ESPOS/components/runtime_settings",
+      "sdk_component_name": "runtime_settings",
+      "dependency_ids": [],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-RuntimeSettings.git",
+      "commit": ""
+    },
+    {
+      "id": "sntp",
+      "repo": "ESP-OS-SNTP",
+      "path": "ESPOS/components/sntp",
+      "sdk_component_name": "sntp",
+      "dependency_ids": [
+        "task_scheduler",
+        "cron_scheduler"
+      ],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-SNTP.git",
+      "commit": ""
+    },
+    {
+      "id": "task_scheduler",
+      "repo": "ESP-OS-TaskScheduler",
+      "path": "ESPOS/components/task_scheduler",
+      "sdk_component_name": "task_scheduler",
+      "dependency_ids": [],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-TaskScheduler.git",
+      "commit": ""
+    },
+    {
+      "id": "upnp",
+      "repo": "ESP-OS-UPnP",
+      "path": "ESPOS/components/upnp",
+      "sdk_component_name": "upnp",
+      "dependency_ids": [
+        "grasp"
+      ],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-UPnP.git",
+      "commit": ""
+    },
+    {
+      "id": "vault",
+      "repo": "ESP-OS-Vault",
+      "path": "ESPOS/components/vault",
+      "sdk_component_name": "vault",
+      "dependency_ids": [
+        "grasp"
+      ],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-Vault.git",
+      "commit": ""
+    },
+    {
+      "id": "websocket",
+      "repo": "ESP-OS-WebSocket",
+      "path": "ESPOS/components/websocket",
+      "sdk_component_name": "websocket",
+      "dependency_ids": [
+        "grasp"
+      ],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-WebSocket.git",
+      "commit": ""
+    },
+    {
+      "id": "driver_adc",
+      "repo": "ESP-OS-ADC",
+      "path": "ESPOS/components/Drivers/ADC/AdcDriver",
+      "sdk_component_name": "espos_driver_adc",
+      "dependency_ids": [],
+      "test_dependency_ids": [
+        "driver_dac"
+      ],
+      "url": "https://github.com/rohmer/ESP-OS-ADC.git",
+      "commit": ""
+    },
+    {
+      "id": "driver_dac",
+      "repo": "ESP-OS-DAC",
+      "path": "ESPOS/components/Drivers/DAC/DacDriver",
+      "sdk_component_name": "espos_driver_dac",
+      "dependency_ids": [],
+      "test_dependency_ids": [
+        "driver_adc"
+      ],
+      "url": "https://github.com/rohmer/ESP-OS-DAC.git",
+      "commit": ""
+    },
+    {
+      "id": "driver_gpio",
+      "repo": "ESP-OS-GPIO",
+      "path": "ESPOS/components/Drivers/GPIO/GpioDriver",
+      "sdk_component_name": "espos_driver_gpio",
+      "dependency_ids": [],
+      "test_dependency_ids": [
+        "driver_ledc"
+      ],
+      "url": "https://github.com/rohmer/ESP-OS-GPIO.git",
+      "commit": ""
+    },
+    {
+      "id": "driver_gptimer",
+      "repo": "ESP-OS-GPTimer",
+      "path": "ESPOS/components/Drivers/GPTimer/GpTimerDriver",
+      "sdk_component_name": "espos_driver_gptimer",
+      "dependency_ids": [],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-GPTimer.git",
+      "commit": ""
+    },
+    {
+      "id": "driver_bme680",
+      "repo": "ESP-OS-BME680",
+      "path": "ESPOS/components/Drivers/I2C/Bme680Driver",
+      "sdk_component_name": "espos_driver_bme680",
+      "dependency_ids": [
+        "driver_i2c"
+      ],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-BME680.git",
+      "commit": ""
+    },
+    {
+      "id": "driver_i2c",
+      "repo": "ESP-OS-I2C",
+      "path": "ESPOS/components/Drivers/I2C/I2cDriver",
+      "sdk_component_name": "espos_driver_i2c",
+      "dependency_ids": [
+        "driver_core"
+      ],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-I2C.git",
+      "commit": ""
+    },
+    {
+      "id": "driver_sht4x",
+      "repo": "ESP-OS-SHT4x",
+      "path": "ESPOS/components/Drivers/I2C/Sht4xDriver",
+      "sdk_component_name": "espos_driver_sht4x",
+      "dependency_ids": [
+        "driver_i2c"
+      ],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-SHT4x.git",
+      "commit": ""
+    },
+    {
+      "id": "driver_sparkfun_gnss",
+      "repo": "ESP-OS-SparkFunGNSS",
+      "path": "ESPOS/components/Drivers/I2C/SparkFunGnssDriver",
+      "sdk_component_name": "espos_driver_sparkfun_gnss",
+      "dependency_ids": [
+        "driver_i2c"
+      ],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-SparkFunGNSS.git",
+      "commit": ""
+    },
+    {
+      "id": "driver_i2s",
+      "repo": "ESP-OS-I2S",
+      "path": "ESPOS/components/Drivers/I2S/I2sDriver",
+      "sdk_component_name": "espos_driver_i2s",
+      "dependency_ids": [
+        "driver_core"
+      ],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-I2S.git",
+      "commit": ""
+    },
+    {
+      "id": "driver_ledc",
+      "repo": "ESP-OS-LEDC",
+      "path": "ESPOS/components/Drivers/LEDC/LedcDriver",
+      "sdk_component_name": "espos_driver_ledc",
+      "dependency_ids": [
+        "driver_gpio"
+      ],
+      "test_dependency_ids": [
+        "driver_gpio"
+      ],
+      "url": "https://github.com/rohmer/ESP-OS-LEDC.git",
+      "commit": ""
+    },
+    {
+      "id": "driver_pcnt",
+      "repo": "ESP-OS-PCNT",
+      "path": "ESPOS/components/Drivers/PCNT/PcntDriver",
+      "sdk_component_name": "espos_driver_pcnt",
+      "dependency_ids": [],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-PCNT.git",
+      "commit": ""
+    },
+    {
+      "id": "driver_rmt",
+      "repo": "ESP-OS-RMT",
+      "path": "ESPOS/components/Drivers/RMT/RmtDriver",
+      "sdk_component_name": "espos_driver_rmt",
+      "dependency_ids": [],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-RMT.git",
+      "commit": ""
+    },
+    {
+      "id": "driver_spi",
+      "repo": "ESP-OS-SPI",
+      "path": "ESPOS/components/Drivers/SPI/SpiDriver",
+      "sdk_component_name": "espos_driver_spi",
+      "dependency_ids": [
+        "driver_core"
+      ],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-SPI.git",
+      "commit": ""
+    },
+    {
+      "id": "driver_twai_controller",
+      "repo": "ESP-OS-TWAIController",
+      "path": "ESPOS/components/Drivers/TWAI/TwaiController",
+      "sdk_component_name": "espos_driver_twai_controller",
+      "dependency_ids": [],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-TWAIController.git",
+      "commit": ""
+    },
+    {
+      "id": "driver_twai",
+      "repo": "ESP-OS-TWAI",
+      "path": "ESPOS/components/Drivers/TWAI/TwaiDriver",
+      "sdk_component_name": "espos_driver_twai",
+      "dependency_ids": [
+        "driver_core"
+      ],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-TWAI.git",
+      "commit": ""
+    },
+    {
+      "id": "driver_uart",
+      "repo": "ESP-OS-UART",
+      "path": "ESPOS/components/Drivers/UART/UartDriver",
+      "sdk_component_name": "espos_driver_uart",
+      "dependency_ids": [
+        "driver_core"
+      ],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-UART.git",
+      "commit": ""
+    },
+    {
+      "id": "driver_core",
+      "repo": "ESP-OS-DriverCore",
+      "path": "ESPOS/components/Drivers/Core",
+      "sdk_component_name": "espos_driver_core",
+      "dependency_ids": [],
+      "test_dependency_ids": [],
+      "url": "https://github.com/rohmer/ESP-OS-DriverCore.git",
+      "commit": ""
+    }
+  ],
+  "test_suites": [],
+  "native_dependency_ids": [],
+  "test_dependency_ids": [],
+  "generated_driver_cmake": false
+}

@@ -1,0 +1,13 @@
+menu "ESPOS task scheduler"
+
+config ESPOS_TASK_SCHEDULER_CAPACITY
+    int "Maximum registered tasks"
+    range 1 64
+    default 16
+    help
+        Maximum number of active and completed task records kept by the
+        scheduler. Release completed records to reuse their slots. The
+        registry and synchronization objects use static storage. Task
+        stacks and FreeRTOS task control blocks are allocated at creation.
+
+endmenu
