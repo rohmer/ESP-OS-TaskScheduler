@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from urllib.parse import unquote
 
 
 PACKAGE = Path(__file__).resolve().parents[1]
@@ -34,6 +35,63 @@ def ignore_files(directory: str, names: list[str]) -> list[str]:
 
 def copy_tree(source: Path, target: Path) -> None:
     shutil.copytree(source, target, dirs_exist_ok=True, ignore=ignore_files, symlinks=False)
+
+
+def restore_extra_document_links(package: Path, workspace: Path, metadata: dict) -> None:
+    """Restore authored document links to their integration-tree locations."""
+    mappings = sorted(metadata["mappings"], key=lambda item: len(relpath(item["destination"]).parts), reverse=True)
+
+    def original_location(local: Path) -> Path | None:
+        for mapping in mappings:
+            destination = relpath(mapping["destination"])
+            if mapping.get("kind") == "file":
+                if local == destination:
+                    return workspace / relpath(mapping["source"])
+            else:
+                try:
+                    suffix = local.relative_to(destination)
+                except ValueError:
+                    continue
+                return workspace / relpath(mapping["source"]) / suffix
+        return None
+
+    link_pattern = re.compile(r"(?P<prefix>!?\[[^\]\n]*\]\()(?P<url><[^>\n]+>|[^\s)]+)(?P<suffix>[^)\n]*\))")
+    for mapping in metadata["mappings"]:
+        source = package / relpath(mapping["destination"])
+        documents = [source] if source.is_file() else list(source.rglob("*.md"))
+        for document in documents:
+            local = document.relative_to(package)
+            if document.suffix.lower() not in {".md", ".markdown"} or {"vendor", "upstream", "third_party"}.intersection(local.parts):
+                continue
+            target = original_location(local)
+            if target is None or not target.is_file():
+                continue
+
+            def replace(match: re.Match) -> str:
+                wrapped = match.group("url")
+                angle = wrapped.startswith("<")
+                url = wrapped[1:-1] if angle else wrapped
+                if re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", url) or url.startswith(("/", "#", "//")):
+                    return match.group(0)
+                path_part, separator, fragment = url.partition("#")
+                path_part, query_separator, query = path_part.partition("?")
+                if not path_part:
+                    return match.group(0)
+                resolved = (document.parent / unquote(path_part)).resolve()
+                try:
+                    resolved_local = resolved.relative_to(package.resolve())
+                except ValueError:
+                    return match.group(0)
+                restored = original_location(resolved_local)
+                if restored is None or not restored.exists():
+                    return match.group(0)
+                rewritten = Path(os.path.relpath(restored, target.parent)).as_posix() + query_separator + query + separator + fragment
+                if angle:
+                    rewritten = "<" + rewritten + ">"
+                return match.group("prefix") + rewritten + match.group("suffix")
+
+            content = document.read_text(encoding="utf-8-sig")
+            target.write_text(link_pattern.sub(replace, content), encoding="utf-8", newline="\n")
 
 
 def materialize(package: Path, workspace: Path, metadata: dict) -> None:
@@ -61,6 +119,7 @@ def materialize(package: Path, workspace: Path, metadata: dict) -> None:
                     raise ValueError("Fixture path escapes the temporary workspace")
                 shutil.rmtree(target)
             copy_tree(source, target)
+    restore_extra_document_links(package, workspace, metadata)
 
 
 def copy_espos_checkout(espos_root: Path, workspace: Path, metadata: dict) -> None:
@@ -86,6 +145,39 @@ def copy_espos_checkout(espos_root: Path, workspace: Path, metadata: dict) -> No
                     target_header = workspace / source_root / "components" / "Drivers" / header
                     target_header.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(original_header, target_header)
+    # Documentation contracts can refer to the parent project's other guides.
+    # Copy those referenced documents only into the isolated integration tree.
+    # Current-package implementation files still come exclusively from PACKAGE.
+    pending = []
+    for mapping in metadata["mappings"]:
+        original = source / relpath(mapping["source"]).relative_to(source_root)
+        if original.is_file() and original.suffix.lower() == ".md":
+            pending.append(original)
+        elif original.is_dir():
+            pending.extend(path for path in original.rglob("*.md")
+                           if not {"vendor", "upstream", "third_party"}.intersection(path.relative_to(original).parts))
+    seen_documents = set()
+    while pending:
+        document = pending.pop()
+        if document in seen_documents:
+            continue
+        seen_documents.add(document)
+        for link in re.findall(r"\]\(([^)\s]+)", document.read_text(encoding="utf-8-sig", errors="replace")):
+            if re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", link) or link.startswith(("/", "#")):
+                continue
+            linked = (document.parent / unquote(link.split("#", 1)[0].split("?", 1)[0])).resolve()
+            if not linked.is_relative_to(source.resolve()) or linked.suffix.lower() not in {".md", ".png", ".jpg", ".jpeg", ".svg"} or not linked.is_file():
+                continue
+            local = linked.relative_to(source.resolve())
+            # Package-owned paths are restored later from this checkout.
+            current = relpath(metadata["library"]["path"]).relative_to(source_root)
+            if not local.is_relative_to(current):
+                target = workspace / source_root / local
+                if not target.exists():
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(linked, target)
+            if linked.suffix.lower() == ".md":
+                pending.append(linked)
     if metadata["library"]["id"] == "app_state":
         prebuilt = source / "build" / "project-creator" / "lvgl" / "lvgl.lib"
         if prebuilt.is_file():
